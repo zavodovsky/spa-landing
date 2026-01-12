@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Premium SPA Beauty</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+html {
+  scroll-behavior: smooth;
+}
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", Arial, sans-serif;
+  background: #faf7f5;
+  color: #333;
+}
+
+header {
+  position: fixed;
+  top: 0;
+  width: 100%;
+  background: rgba(255,255,255,0.95);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+  z-index: 1000;
+}
+
+nav a {
+  margin: 0 15px;
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+}
+
+.language-switch button {
+  margin-left: 10px;
+  padding: 5px 10px;
+  cursor: pointer;
+}
+
+section {
+  padding: 100px 40px;
+  max-width: 1100px;
+  margin: auto;
+}
+
+.hero {
+  height: 100vh;
+  display: flex;
+  align-items: center;
+}
+
+.hero h1 {
+  font-size: 48px;
+}
+
+.services {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 20px;
+}
+
+.card {
+  background: white;
+  padding: 25px;
+  border-radius: 12px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.05);
+}
+
+footer {
+  background: #222;
+  color: white;
+  text-align: center;
+  padding: 30px;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+  <nav>
+    <a href="#home" data-key="menuHome"></a>
+    <a href="#services" data-key="menuServices"></a>
+    <a href="#about" data-key="menuAbout"></a>
+    <a href="#contact" data-key="menuContact"></a>
+  </nav>
+
+  <div class="language-switch">
+    <button onclick="setLanguage('de')">DE</button>
+    <button onclick="setLanguage('en')">EN</button>
+    <button onclick="setLanguage('ru')">RU</button>
+  </div>
+</header>
+
+<section id="home" class="hero">
+  <div>
+    <h1 data-key="title"></h1>
+    <p data-key="subtitle"></p>
+  </div>
+</section>
+
+<section id="services">
+  <h2 data-key="servicesTitle"></h2>
+  <div class="services">
+    <div class="card" data-key="s1"></div>
+    <div class="card" data-key="s2"></div>
+    <div class="card" data-key="s3"></div>
+    <div class="card" data-key="s4"></div>
+    <div class="card" data-key="s5"></div>
+    <div class="card" data-key="s6"></div>
+    <div class="card" data-key="s7"></div>
+    <div class="card" data-key="s8"></div>
+    <div class="card" data-key="s9"></div>
+    <div class="card" data-key="s10"></div>
+  </div>
+</section>
+
+<section id="about">
+  <h2 data-key="aboutTitle"></h2>
+  <p data-key="aboutText"></p>
+</section>
+
+<section id="contact">
+  <h2 data-key="contactTitle"></h2>
+  <p>Email: info@yourspa.com</p>
+  <p>Vienna, Austria</p>
+</section>
+
+<footer>
+  © 2026 Premium SPA Beauty
+</footer>
+
+<script>
+const translations = {
+  de: {
+    menuHome: "Start",
+    menuServices: "Services",
+    menuAbout: "Über uns",
+    menuContact: "Kontakt",
+    title: "Premium SPA & Beauty Salon",
+    subtitle: "Luxuspflege für Körper, Gesicht und Seele",
+    servicesTitle: "Unsere beliebtesten Services",
+    s1: "Gesichtsbehandlung",
+    s2: "Gesichtsmassage",
+    s3: "Maniküre & Pediküre",
+    s4: "Haarfärbung & Styling",
+    s5: "Körpermassage",
+    s6: "Fitness & Body Shaping",
+    s7: "Augenbrauen & Wimpern",
+    s8: "Waxing & Sugaring",
+    s9: "Körperbehandlungen",
+    s10: "Wellness Packages",
+    aboutTitle: "Über uns",
+    aboutText: "Ein exklusiver Beauty- und Wellness-Salon für Frauen in Österreich."
+  },
+  en: {
+    menuHome: "Home",
+    menuServices: "Services",
+    menuAbout: "About",
+    menuContact: "Contact",
+    title: "Premium SPA & Beauty Salon",
+    subtitle: "Luxury care for body, face and soul",
+    servicesTitle: "Our Popular Services",
+    s1: "Facial Treatment",
+    s2: "Face Massage",
+    s3: "Manicure & Pedicure",
+    s4: "Hair Coloring & Styling",
+    s5: "Body Massage",
+    s6: "Fitness & Body Shaping",
+    s7: "Brows & Lashes",
+    s8: "Waxing & Sugaring",
+    s9: "Body Treatments",
+    s10: "Wellness Packages",
+    aboutTitle: "About Us",
+    aboutText: "An exclusive beauty and wellness salon for women in Austria."
+  },
+  ru: {
+    menuHome: "Главная",
+    menuServices: "Услуги",
+    menuAbout: "О нас",
+    menuContact: "Контакты",
+    title: "Премиальный SPA салон красоты",
+    subtitle: "Роскошный уход за телом, лицом и душой",
+    servicesTitle: "Популярные услуги",
+    s1: "Уход за лицом",
+    s2: "Массаж лица",
+    s3: "Маникюр и педикюр",
+    s4: "Окрашивание и укладка волос",
+    s5: "Массаж тела",
+    s6: "Фитнес и коррекция фигуры",
+    s7: "Брови и ресницы",
+    s8: "Восковая депиляция",
+    s9: "Процедуры для тела",
+    s10: "SPA-пакеты",
+    aboutTitle: "О нас",
+    aboutText: "Эксклюзивный салон красоты и SPA для женщин в Австрии."
+  }
+};
+
+function setLanguage(lang) {
+  document.querySelectorAll("[data-key]").forEach(el => {
+    el.innerText = translations[lang][el.dataset.key];
+  });
+}
+
+setLanguage("de");
+</script>
+
+</body>
+</html>
